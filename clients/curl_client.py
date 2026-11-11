@@ -25,9 +25,9 @@ class CurlClient(BaseHTTPClient):
 
         match method:
             case 'GET':
-                r = curl_cffi.get(url, impersonate="chrome150", proxy=self._proxy, **kwargs)
+                r = curl_cffi.get(url, impersonate="safari270_ios", proxy=self._proxy, **kwargs)
             case 'POST':
-                r = curl_cffi.post(url, impersonate="chrome150", proxy=self._proxy, **kwargs)
+                r = curl_cffi.post(url, impersonate="safari270_ios", proxy=self._proxy, **kwargs)
             case _:
                 raise ValueError('Unsupported HTTP method')
 
