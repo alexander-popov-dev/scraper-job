@@ -12,4 +12,18 @@ class Scraper(BaseScraper):
 
     def _request(self) -> ResponseDTO:
         """Send a GET request to the Work.ua job listings page."""
-        return self._client.fetch(url=self._site_config.url)
+        headers = {
+            'accept': '*',
+            'accept-language': 'en-US,en;q=0.9',
+            'cache-control': 'max-age=0',
+            'priority': 'u=0, i',
+            'sec-ch-ua': '"Google Chrome";v="155", "Chromium";v="155", "Not^(A:Brand";v="24"',
+            'sec-ch-ua-mobile': '?0',
+            'sec-ch-ua-platform': '"Windows"',
+            'sec-fetch-dest': 'document',
+            'sec-fetch-mode': 'navigate',
+            'sec-fetch-site': 'same-origin',
+            'sec-fetch-user': '?1',
+            'upgrade-insecure-requests': '1',
+        }
+        return self._client.fetch(url=self._site_config.url, headers=headers)
