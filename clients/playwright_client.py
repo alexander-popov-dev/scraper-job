@@ -1,4 +1,3 @@
-import json
 import logging
 import time
 from pathlib import Path
@@ -117,4 +116,4 @@ class PlaywrightClient(BaseBrowserClient):
         page.goto(url)
         time.sleep(30)
         page.reload()
-        return page.content()[:1000]
+        return page.content()
