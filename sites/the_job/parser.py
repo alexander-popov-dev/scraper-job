@@ -21,30 +21,21 @@ class Parser(BaseParser):
     def parse(self, content: str) -> list[JobDTO]:
         """Extract job listings from the Djinni HTML page."""
 
-        tree = Selector(text=content)
+        json_data = json.loads(content)
         jobs = []
-        raw_data = tree.xpath(self.JOB_LIST_XPATH).get().strip()
-        json_data = json.loads(raw_data)
 
-        start_data_index = None
 
-        for i in json_data:
-            if isinstance(i, dict) and i.get('data') and i.get('pagination'):
-                start_data_index = i['data']
-                break
-
-        for i in json_data[start_data_index]:
-            item = json_data[i]
+        for item in json_data["data"]:
 
             try:
                 jobs.append(JobDTO(
-                    url=f'{self.BASE_URL}/{json_data[item["slug"]]}',
-                    title=json_data[item['title']],
-                    description=json_data[item['summary']],
-                    salary='-',
-                    company=json_data[item['companyName']],
-                    city=json_data[item['countryName']],
-                    published_at=kyiv_to_utc(parse(json_data[item['updatedAt']])),
+                    url=f'{self.BASE_URL}/{item["slug"]}',
+                    title=item['title'],
+                    description=item['summary'],
+                    salary=f'{item.get("salaryMin") or "0"} - {item.get("salaryMin") or "0"}',
+                    company=item['companyName'],
+                    city=item['countryName'],
+                    published_at=kyiv_to_utc(parse(item['updatedAt'])),
                 ))
             except Exception as e:
                 raise ParsingError(f'[TheJob] Parsing error: {e}')
