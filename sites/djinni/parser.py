@@ -20,10 +20,10 @@ class Parser(BaseParser):
     URL_XPATH = './/a[starts-with(@class, "job_item")]/@href'
     TITLE_XPATH = './/h2/text()'
     DESCRIPTION_XPATH = './/span[@class="js-truncated-text"]/text()'
-    COMPANY_XPATH = './/span[@class="small text-gray-800 opacity-75 font-weight-500"]/text()'
+    COMPANY_XPATH = './/span[@class="fs-5 text-secondary fw-medium"]/text()'
     CITY_XPATH = './/span[@class="location-text"]//text()'
     SALARY_XPATH = './/span[@class="text-success text-nowrap"]//text()'
-    PUBLISHED_XPATH = './/div[@class="d-flex flex-wrap align-items-center column-gap-1 fs-5"]/span[@data-bs-toggle="tooltip"]/@title'
+    PUBLISHED_XPATH = './/div[@class="d-flex flex-wrap align-items-center column-gap-3 row-gap-1 text-secondary"]/span[@data-bs-toggle="tooltip"]/@title'
 
     def parse(self, content: str) -> list[JobDTO]:
         """Extract job listings from the Djinni HTML page."""
@@ -31,6 +31,7 @@ class Parser(BaseParser):
         jobs = []
 
         for item in tree.xpath(self.JOB_LIST_XPATH):
+            p = item.xpath(self.PUBLISHED_XPATH).get()
             try:
                 jobs.append(JobDTO(
                     url=self._clean_url(f'{self.BASE_URL}{item.xpath(self.URL_XPATH).get().strip()}'),
