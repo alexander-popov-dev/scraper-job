@@ -2,7 +2,6 @@ import json
 import logging
 
 from dateutil.parser import parse
-from parsel import Selector
 
 from abstract.parser import BaseParser
 from core.dto import JobDTO
