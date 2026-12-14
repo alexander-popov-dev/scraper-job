@@ -8,11 +8,13 @@ class Scraper(BaseScraper):
     """Fetches Python job listings from The Job."""
 
     HEADERS = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/144.0.0.0 Safari/537.36"
-        )
+        'accept': '*/*',
+        'sec-ch-ua-full-version-list': '"Chromium";v="158.0.8127.108", '
+                                       '"Not.A/Brand";v="24.0.0.0", '
+                                       '"Google Chrome";v="158.0.8127.108"',
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
+                      'AppleWebKit/537.36 (KHTML, like Gecko) '
+                      'Chrome/158.0.0.0 Safari/537.36',
     }
 
     def __init__(self, site_config: SiteDTO, client: BaseHTTPClient | None = None):
