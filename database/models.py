@@ -14,6 +14,7 @@ class Sites(Base):
     url = Column(Text, nullable=False)
     proxy = Column(Text, nullable=True)
     cookie = Column (Text, nullable=True)
+    authorization = Column(Text, nullable=True)
     enabled = Column(Boolean, nullable=False, default=True)
     created_at = Column(DateTime(timezone=True))
     updated_at = Column(DateTime(timezone=True))

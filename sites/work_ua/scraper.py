@@ -1,3 +1,5 @@
+from curl_cffi.requests import impersonate
+
 from abstract.http_client import BaseHTTPClient
 from abstract.scraper import BaseScraper
 from clients.curl_client import CurlClient
@@ -26,4 +28,4 @@ class Scraper(BaseScraper):
             'sec-fetch-user': '?1',
             'upgrade-insecure-requests': '1',
         }
-        return self._client.fetch(url=self._site_config.url, headers=headers)
+        return self._client.fetch(url=self._site_config.url, headers=headers, impersonate="safari270_ios")

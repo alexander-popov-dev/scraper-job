@@ -13,6 +13,7 @@ class SiteName(StrEnum):
     WORK_UA = 'WorkUA'
     THE_JOB = 'TheJob'
     LINKED_IN = 'LinkedIn'
+    UPWORK = 'Upwork'
 
 
 class SessionStatus(StrEnum):

@@ -161,9 +161,9 @@ class Scraper(BaseScraper):
     }
 
     HEADERS = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
-                      'AppleWebKit/537.36 (KHTML, like Gecko) '
-                      'Chrome/148.0.0.0 Safari/537.36'
+        # 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
+        #               'AppleWebKit/537.36 (KHTML, like Gecko) '
+        #               'Chrome/148.0.0.0 Safari/537.36'
     }
 
     def __init__(self, site_config: SiteDTO, client: BaseHTTPClient | None = None):
@@ -171,4 +171,16 @@ class Scraper(BaseScraper):
 
     def _request(self) -> ResponseDTO:
         """Send a GraphQL POST request to the Robota.ua API."""
-        return self._client.fetch(self._site_config.url, method='POST', json=self.PAYLOAD, headers=self.HEADERS)
+
+        if self._site_config.authorization:
+            self.HEADERS['authorization'] = self._site_config.authorization
+        if self._site_config.cookie:
+            self.HEADERS['cookie'] = self._site_config.cookie
+
+        return self._client.fetch(
+            url=self._site_config.url,
+            method='POST',
+            json=self.PAYLOAD,
+            headers=self.HEADERS,
+            impersonate="safari270_ios"
+        )

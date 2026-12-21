@@ -23,12 +23,6 @@ class CurlClient(BaseHTTPClient):
         """Execute an HTTP request and return a ResponseDTO."""
         kwargs.setdefault('timeout', DEFAULT_TIMEOUT)
 
-        match method:
-            case 'GET':
-                r = curl_cffi.get(url, impersonate="safari270_ios", proxy=self._proxy, **kwargs)
-            case 'POST':
-                r = curl_cffi.post(url, impersonate="safari270_ios", proxy=self._proxy, **kwargs)
-            case _:
-                raise ValueError('Unsupported HTTP method')
+        r = curl_cffi.request(url=url, method=method, proxy=self._proxy, **kwargs)
 
         return ResponseDTO(text=r.text, status_code=r.status_code, reason=r.reason or '')

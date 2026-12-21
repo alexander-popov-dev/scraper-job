@@ -33,6 +33,7 @@ class SiteDTO:
     url: str
     proxy: str | None
     cookie: str | None
+    authorization: str | None
 
 
 @dataclass

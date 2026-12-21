@@ -3,7 +3,7 @@
 from abstract.dto import ScraperConfigDTO
 from core.enums import SiteName
 from database.repository import JobsRepository
-from sites import djinni, dou, rabota, work_ua, the_job, linkedin
+from sites import djinni, dou, rabota, work_ua, the_job, linkedin, upwork
 
 SCRAPER_REGISTRY: dict[SiteName, ScraperConfigDTO] = {
     SiteName.DOU: ScraperConfigDTO(
@@ -40,6 +40,12 @@ SCRAPER_REGISTRY: dict[SiteName, ScraperConfigDTO] = {
         site=SiteName.LINKED_IN,
         scraper=linkedin.Scraper,
         parser=linkedin.Parser,
+        repo=JobsRepository,
+    ),
+    SiteName.UPWORK: ScraperConfigDTO(
+        site=SiteName.LINKED_IN,
+        scraper=upwork.Scraper,
+        parser=upwork.Parser,
         repo=JobsRepository,
     ),
 }

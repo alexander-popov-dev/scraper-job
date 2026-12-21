@@ -117,7 +117,8 @@ class SitesRepository(BaseRepository, BaseSitesRepository):
                     name=SiteName(row.name),
                     url=row.url,
                     proxy=row.proxy,
-                    cookie=row.cookie
+                    cookie=row.cookie,
+                    authorization=row.authorization,
                 )
                 for row in rows
             ]
@@ -133,7 +134,8 @@ class SitesRepository(BaseRepository, BaseSitesRepository):
                 name=SiteName(row.name),
                 url=row.url,
                 proxy=row.proxy,
-                cookie=row.cookie
+                cookie=row.cookie,
+                authorization=row.authorization
             )
 
 
